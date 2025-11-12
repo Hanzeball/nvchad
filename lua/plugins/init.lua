@@ -8,7 +8,15 @@ return {
     opts = require "configs.conform",
     cmd = "ConformInfo", -- otherwise ConformInfo don't show up until first <leader>fm
     config = function()
-      require("conform").setup(require "configs.conform")
+      ---@diagnostic disable-next-line: different-requires
+      local conform = require "conform"
+      conform.setup(require "configs.conform")
+      vim.api.nvim_create_autocmd("BufWritePre", {
+        pattern = "*",
+        callback = function(args)
+          conform.format { bufnr = args.buf }
+        end,
+      })
     end,
   },
 
@@ -189,12 +197,25 @@ return {
     event = "LspAttach",
     opts = {},
   },
+  -- {
+  --   "nvimdev/indentmini.nvim",
+  --   config = function()
+  --     require("indentmini").setup {
+  --       char = "|",
+  --     } -- use default config
+  --   end,
+  -- },
+  --
+  { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
+
+  -- Notification manager
   {
-    "nvimdev/indentmini.nvim",
+    "rcarriga/nvim-notify",
     config = function()
-      require("indentmini").setup {
-        char = "|",
-      } -- use default config
+      vim.notify = require "notify"
     end,
+  },
+  {
+    "windwp/nvim-ts-autotag",
   },
 }

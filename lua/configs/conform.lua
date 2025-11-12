@@ -1,3 +1,4 @@
+local formatters = { "eslint_d", "prettierd", "prettier" }
 local options = {
   ft_parsers = {
     css = true,
@@ -5,22 +6,20 @@ local options = {
 
   formatters_by_ft = {
     lua = { "stylua" },
-    markdown = { "prettierd", "prettier" },
-    css = { "eslint_d", "prettierd", "prettier" },
-    scss = { "eslint_d", "prettierd", "prettier" },
-    html = { "eslint_d", "prettierd", "prettier" },
-    ts = { "eslint_d", "prettierd", "prettier" },
-    tsx = { "eslint_d", "prettierd", "prettier" },
-    typescript = { "eslint_d", "prettierd", "prettier" },
-    typescriptreact = { "eslint_d", "prettierd", "prettier" },
-    javascript = { "eslint_d", "prettierd", "prettier" },
-    javascriptreact = { "eslint_d", "prettierd", "prettier" },
+    css = formatters,
+    scss = formatters,
+    html = formatters,
+    ts = formatters,
+    tsx = formatters,
+    typescript = formatters,
+    javascript = formatters,
   },
 
   format_on_save = {
     -- These options will be passed to conform.format()
     timeout_ms = 3000,
     lsp_fallback = true,
+    async = true,
   },
 }
 
